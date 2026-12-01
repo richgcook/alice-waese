@@ -1,12 +1,14 @@
 <template>
-	<div class="media-layout" :data-layout="context?._type == 'product' ? 'portrait' : media[0].image?.asset?.orientation" :data-type="context?._type">
+	<div class="media-layout" :data-layout="context?._type == 'product' ? 'portrait' : croppedImageOrientation(media[0].image)" :data-type="context?._type">
 		<div class="media">
-			<div v-for="(item, index) in media" :key="index" class="item" :data-orientation="item?.image?.asset?.orientation">
+			<div v-for="(item, index) in media" :key="index" class="item" :data-orientation="croppedImageOrientation(item?.image)">
 				<template v-if="useBlockType(item._type) == 'image'">
 					<div class="image-block">
 						<NuxtImg 
 							:src="item.image.assetRef" 
 							:alt="item.image.alt"
+							:modifiers="buildImageModifiers(item.image)"
+							:style="imageHotspotStyle(item.image)"
 							sizes="100vw tablet-portrait:80vw"
 							loading="eager"
 							preload

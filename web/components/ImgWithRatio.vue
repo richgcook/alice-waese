@@ -8,6 +8,8 @@
 			:loading="loading"
 			:fetchpriority="priority"
 			:preload="preload"
+			:modifiers="modifiers"
+			:style="imgStyle"
 		/>
 	</div>
 </template>
@@ -35,7 +37,21 @@ const props = defineProps({
 		type: [Number, String],
 		default: null
 	},
+	/** Sanity crop { top, bottom, left, right } (0–1). Applied at the CDN. */
+	crop: {
+		type: Object,
+		default: null
+	},
+	/** Sanity hotspot { x, y } (0–1). Sets object-position so the hotspot stays visible when covered. */
+	hotspot: {
+		type: Object,
+		default: null
+	},
 })
+
+const modifiers = computed(() => buildImageModifiers({ crop: props.crop }))
+
+const imgStyle = computed(() => imageHotspotStyle({ crop: props.crop, hotspot: props.hotspot }))
 
 </script>
 

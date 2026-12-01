@@ -30,6 +30,9 @@ export default defineType({
 					type: 'image',
 					title: 'Image',
 					name: 'image',
+					options: {
+						hotspot: true
+					},
 					fields: [
 						defineField({
 							type: 'alt',
@@ -77,6 +80,9 @@ export default defineType({
 							type: 'image',
 							title: 'Image',
 							name: 'image',
+							options: {
+								hotspot: true
+							},
 							fields: [
 								defineField({
 									type: 'alt',

@@ -31,6 +31,8 @@ const richTextQuery = `
 const imageQuery = `
 	alt,
 	"assetRef": asset._ref,
+	crop,
+	hotspot,
 	asset->{
 		_id,
 		url,

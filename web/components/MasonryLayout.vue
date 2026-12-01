@@ -12,7 +12,9 @@
 						:src="primaryMedia(item).image.assetRef" 
 						:alt="primaryMedia(item).image.alt" 
 						:sizes="`100vw tablet-portrait:50vw`"
-						:ratio="primaryMedia(item).image.asset.ratio"
+						:ratio="croppedImageRatio(primaryMedia(item).image)"
+						:crop="primaryMedia(item).image.crop"
+						:hotspot="primaryMedia(item).image.hotspot"
 						:class="[ item.settings?.size ? `--${item.settings.size}` : '' ]"
 						v-else-if="primaryMedia(item)?.type === 'image'"
 					/>
@@ -20,7 +22,7 @@
 						:src="item.mediaOverride?.imageHoverState.assetRef || item.imageHoverState?.assetRef" 
 						:alt="item.mediaOverride?.imageHoverState.alt || item.imageHoverState?.alt" 
 						:sizes="`100vw tablet-portrait:50vw`"
-						:ratio="primaryMedia(item).image.asset.ratio"
+						:ratio="croppedImageRatio(primaryMedia(item).image)"
 						:class="[ item.settings?.size ? `--${item.settings.size}` : '', '--hover' ]"
 						v-if="primaryMedia(item)?.type === 'image' && (item.mediaOverride?.imageHoverState?.asset || item.imageHoverState?.asset)"
 					/>
@@ -35,7 +37,9 @@
 						:src="primaryMedia(item).image.assetRef" 
 						:alt="primaryMedia(item).image.alt" 
 						:sizes="`100vw tablet-portrait:50vw`"
-						:ratio="primaryMedia(item).image.asset.ratio"
+						:ratio="croppedImageRatio(primaryMedia(item).image)"
+						:crop="primaryMedia(item).image.crop"
+						:hotspot="primaryMedia(item).image.hotspot"
 						:class="[ item.settings?.size ? `--${item.settings.size}` : '' ]"
 						v-else-if="primaryMedia(item)?.type === 'image'"
 					/>
@@ -43,7 +47,7 @@
 						:src="item.imageHoverState?.assetRef" 
 						:alt="item.imageHoverState?.alt" 
 						:sizes="`100vw tablet-portrait:50vw`"
-						:ratio="primaryMedia(item).image.asset.ratio"
+						:ratio="croppedImageRatio(primaryMedia(item).image)"
 						:class="[ item.settings?.size ? `--${item.settings.size}` : '', '--hover' ]"
 						v-if="primaryMedia(item)?.type === 'image' && item.imageHoverState?.asset"
 					/>

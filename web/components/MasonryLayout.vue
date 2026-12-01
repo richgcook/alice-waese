@@ -1,7 +1,7 @@
 <template>
 	<div class="masonry-layout" :data-context="context">
 		<div class="column" v-for="(col, c) in columns" :key="c">
-			<div v-for="(item, i) in col" :key="item.item?._id" class="item" :class="phoneItemPlacementClass(item, c, i)">
+			<div v-for="(item, i) in col" :key="item._key || item.item?._id || i" class="item" :class="phoneItemPlacementClass(item, c, i)">
 				<NuxtLink :to="useInternalLinkUrl(item.item)" class="media" :class="{ '--has-hover': item.mediaOverride?.imageHoverState?.asset || item.imageHoverState?.asset }" v-if="item.item">
 					<video 
 						playsinline autoplay loop muted 
@@ -27,7 +27,7 @@
 						v-if="primaryMedia(item)?.type === 'image' && (item.mediaOverride?.imageHoverState?.asset || item.imageHoverState?.asset)"
 					/>
 				</NuxtLink>
-				<div class="media" v-else>
+				<div class="media" :class="{ '--has-hover': item.imageHoverState?.asset }" v-else>
 					<video 
 						playsinline autoplay loop muted 
 						v-if="primaryMedia(item)?.type === 'video'">
@@ -158,7 +158,7 @@ onMounted(() => {
 	const isHoverCapable = useMediaQuery('(hover: hover) and (pointer: fine)')
     if (isHoverCapable.value) return
 
-	gsap.utils.toArray('div.masonry-layout a.media.--has-hover').forEach(elem => {
+	gsap.utils.toArray('div.masonry-layout .media.--has-hover').forEach(elem => {
 
 		const hoverElem = elem.querySelector('div.image.--hover')
         if (!hoverElem) return
@@ -207,7 +207,7 @@ div.masonry-layout {
 		div.column {
 			&:nth-child(1) {
 				> div.item {
-					a.media {
+					.media {
 						display: flex;
 						flex-flow: row nowrap;
 						justify-content: flex-end;
@@ -230,7 +230,7 @@ div.masonry-layout {
 			}
 			div.item {
 				&.--center {
-					a.media {
+					.media {
 						@include media('phone') {
 							display: flex;
 							flex-flow: row nowrap;
@@ -239,7 +239,7 @@ div.masonry-layout {
 					}
 				}
 				&.--right {
-					a.media {
+					.media {
 						@include media('phone') {
 							display: flex;
 							flex-flow: row nowrap;
@@ -254,7 +254,7 @@ div.masonry-layout {
 		div.column {
 			div.item {
 				&.--left {
-					a.media {
+					.media {
 						:deep(div.image) {
 							&.--small,
 							&.--medium {
@@ -267,7 +267,7 @@ div.masonry-layout {
 					}
 				}
 				&.--right {
-					a.media {
+					.media {
 						:deep(div.image) {
 							&.--small,
 							&.--medium {
@@ -280,7 +280,7 @@ div.masonry-layout {
 					}
 				}
 				&.--center {
-					a.media {
+					.media {
 						:deep(div.image) {
 							&.--small,
 							&.--medium {
@@ -291,7 +291,7 @@ div.masonry-layout {
 						}
 					}
 				}
-				a.media {
+				.media {
 					:deep(div.image) {
 						margin: 0 auto;
 						&.--medium {
@@ -334,7 +334,7 @@ div.masonry-layout {
 		&:nth-child(1) {
 			> div.item {
 				&:nth-child(1) {
-					a.media {
+					.media {
 						:deep(div.image) {
 							&.--large {
 								@include media('phone') {
@@ -362,7 +362,7 @@ div.masonry-layout {
 			}
 		}
 		div.item {
-			a.media {
+			.media {
 				display: block;
 				position: relative;
 				&.--has-hover {

@@ -26,10 +26,20 @@ const query = groq`{
 			${$seoQuery}
 		},
 		"artworks": pageBuilder[] {
+			_key, _type,
 			"item": artwork->{
 				${$artworkQuery},
 			},
 			mediaOverride {
+				image {
+					${$imageQuery}
+				},
+				imageHoverState {
+					${$imageQuery}
+				},
+				"video": video.asset->url,
+			},
+			_type == "mediaBlock" => {
 				image {
 					${$imageQuery}
 				},

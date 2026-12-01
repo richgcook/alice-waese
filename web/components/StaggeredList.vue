@@ -65,7 +65,13 @@ ul.staggered-list {
 					justify-content: flex-end;
 				}
 			}
-			&:nth-child(12n + 7) { grid-column: 11 / -1; }
+			&:nth-child(12n + 7) {
+				grid-column: 1 / -1;
+				a {
+					display: flex;
+					justify-content: flex-end;
+				}
+			}
 			&:nth-child(12n + 8) { grid-column: 3 / -1; }
 			&:nth-child(12n + 9) { grid-column: 1 / -1; }
 			&:nth-child(12n + 10) { grid-column: 3 / -1; }
@@ -90,7 +96,11 @@ ul.staggered-list {
 					}
 				}
 				&:nth-child(12n+7) {
+					grid-column: 11 / -1 !important;
 					text-align: right !important;
+					a {
+						display: block;
+					}
 				}
 				&:nth-child(12n+8) {
 					text-align: left !important;

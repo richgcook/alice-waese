@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia'
 
-const ALL = ['bear', 'bunny-ears', 'butterfly', 'cat', 'elephant', 'elephant-figure', 'eye', 'figure', 'hand', 'horse', 'spider']
+const ALL = ['bear', 'bunny-ears', 'butterfly', 'cat', 'elephant', 'elephant-figure', 'figure', 'figure-arms', 'figure-falling', 'figures-hug', 'hand', 'horse']
 
 export const useIllustrationPoolStore = defineStore('illustration-pool-store', {
 	state: () => {

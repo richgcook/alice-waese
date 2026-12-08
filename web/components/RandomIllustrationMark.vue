@@ -96,10 +96,11 @@ const widthMap = {
 	'elephant': 43,
 	'elephant-figure': 35,
 	'figure': 40,
-	'eye': 38,
+	'figure-arms': 70,
+	'figure-falling': 60,
+	'figures-hug': 25,
 	'hand': 60,
 	'horse': 35,
-	'spider': 43,
 	'__default': 40,
 }
 

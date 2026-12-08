@@ -24,6 +24,20 @@ export default defineType({
 						accept: 'video/*'
 					},
 				}),
+				defineField({
+					type: 'themeMode',
+					title: 'Monogram colour (desktop)',
+					name: 'themeMode',
+					initialValue: 'dark',
+					description: 'Black or white monogram over the landing image/video',
+				}),
+				defineField({
+					type: 'themeMode',
+					title: 'Monogram colour (phone)',
+					name: 'themeModePhone',
+					initialValue: null,
+					description: 'Overrides the monogram colour on smaller screens if needed',
+				}),
 			],
 		}),
 		defineField({

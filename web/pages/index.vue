@@ -31,7 +31,7 @@
 					data-orientation="portrait"
 				/>
 			</div>
-			<LogoSeed class="logo" ref="landingLogoSeed" />
+			<LogoSeed class="logo" ref="landingLogoSeed" :data-theme="landingMonogramTheme" :data-theme-phone="landingMonogramThemePhone" />
 			<div class="underlay" ref="landingUnderlay"></div>
 		</div>
 		<SliderHome 
@@ -60,6 +60,8 @@ const query = groq`{
 				${$responsiveImageQuery}
 			},
 			"video": video.asset->url,
+			themeMode,
+			themeModePhone,
 		},
 		content[] {
 			_type,
@@ -87,6 +89,10 @@ const query = groq`{
 const { data } = await useSanityQuery(query)
 
 const landingResponsiveImage = computed(() => data.value?.homePage?.landing?.image || null)
+
+// Landing monogram colour: 'dark' = white monogram (default), 'light' = black monogram
+const landingMonogramTheme = computed(() => data.value?.homePage?.landing?.themeMode || 'dark')
+const landingMonogramThemePhone = computed(() => data.value?.homePage?.landing?.themeModePhone || landingMonogramTheme.value)
 
 const { landscapeSrc: landingLandscapeSrc, portraitSrc: landingPortraitSrc, alt: landingImageAlt } = useResponsiveImage(landingResponsiveImage)
 
@@ -192,8 +198,17 @@ div.landing {
 		max-width: 175px;
 		fill: var(--color-bg);
 		opacity: 0;
+		&[data-theme="light"] {
+			fill: black;
+		}
 		@include media('phone') {
 			width: 100px;
+			&[data-theme-phone="dark"] {
+				fill: var(--color-bg);
+			}
+			&[data-theme-phone="light"] {
+				fill: black;
+			}
 		}
 	}
 	div.underlay {
